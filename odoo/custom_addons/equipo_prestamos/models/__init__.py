@@ -4,3 +4,6 @@ from . import marca
 from . import mascota
 from . import prestamo
 from . import etiqueta
+from . import veterinario
+from . import tratamiento
+from . import vacuna
