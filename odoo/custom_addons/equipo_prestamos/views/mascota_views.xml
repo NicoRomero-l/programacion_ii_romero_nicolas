@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
     <record id="equipo_prestamos_mascota_view_list" model="ir.ui.view">
         <field name="name">equipo.mascota.view.list</field>
         <field name="model">equipo.mascota</field>
@@ -10,6 +11,10 @@
                 <field name="tipo_mascota"/>
                 <field name="edad"/>
                 <field name="estado" widget="badge"/>
+                <field name="propietario_id"/>
+                <field name="veterinario_id"/>
+                <field name="tratamiento_ids" widget="many2many_tags"/>
+                <field name="vacuna_ids" widget="many2many_tags"/>
             </list>
         </field>
     </record>
@@ -27,6 +32,16 @@
                         <field name="edad"/>
                         <field name="estado"/>
                     </group>
+
+                    <group>
+                        <field name="propietario_id"/>
+                        <field name="veterinario_id"/>
+                    </group>
+
+                    <group>
+                        <field name="tratamiento_ids" widget="many2many_tags"/>
+                        <field name="vacuna_ids" widget="many2many_tags"/>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -43,4 +58,5 @@
               parent="menu_equipo_prestamos_root"
               action="action_equipo_prestamos_mascota"
               sequence="30"/>
+
 </odoo>
