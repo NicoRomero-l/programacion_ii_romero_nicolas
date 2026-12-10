@@ -1,4 +1,9 @@
 #Instancia de modelo 
+from click import Command
+
+from equipo_prestamos.models.mascota import Mascota
+
+
 Etiqueta=env['equipo.etiqueta']
 
 #recuperar datos
@@ -219,4 +224,32 @@ def dominio_equipos(categoria=None,solo_disponibles=False):
 
 equipos=dominio_equipos(categoria='proyector', estado='disponible').search([])
 
+
+
+Etiqueta.create([{'name':'Equipo de oficina', 'codigo': 'eq011', 'descripcion': 'descripcion equipos de oficina'}, {'name': 'Mesas de oficina', 'codigo': 'mesas', 'descripcion': 'mesas para la UTE'}])
+
+
+env.cr.commit() #para guardar los cambios en la base de datos
+
+Mascota.search([('codigo','=', 'm-005')]).write({'estado':'no_atendido'})
+
+Etiqueta.create([{
+        'name':'Monitor HP',
+        'codigo': 'mon021',
+        'descripcion': 'monitor',
+        'prestamos_ids': [
+            Command.create({'solicitante_id': 3, 'fecha_prestamo': '2024-06-01'}),
+            Command.create({'solicitante_id': 4, 'fecha_prestamo': '2024-06-05'})
+        ]
+    }
+    ])
+
+
+etiqueta_para_eliminar=Etiqueta.browse(6)
+etiqueta_para_eliminar.unlink() #eliminar registro de la base de datos
+Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categoria']) #para buscar y leer registros de la base de datos, devuelve una lista de diccionarios con los campos especificados
+
+
+
+env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
 
