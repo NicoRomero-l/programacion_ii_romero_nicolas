@@ -1,2 +1,4 @@
 python odoo/odoo-bin --config=odoo-dev.conf -u equipo_prestamos -d odoo19_dev --stop-after-init
 
+#shell
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
