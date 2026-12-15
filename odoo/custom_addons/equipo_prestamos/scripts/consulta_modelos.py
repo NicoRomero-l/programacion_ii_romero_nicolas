@@ -252,4 +252,18 @@ Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categori
 
 
 env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
+env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count_distinct'])
+
+
+
+#------------------- Consultas de agregación -----------------------
+
+
+env['equipo.prestamos.prestamo']._read_group(domain=[('estado', '!=', 'devueltos')],groupby=['solicitante_id', 'fecha_prestamo:month'],aggregates=['id:count'])
+
+
+Prestamo._read_group(domain=[], groupby=[], aggregates=['dias_atraso:sum'])#dias de atraso 
+Prestamo._read_group(domain=[], groupby=[], aggregates=['dias_atraso:avg'])#dias de atraso promedio
+Prestamo._read_group(domain=[], groupby=[], aggregates=['dias_atraso:min', 'dias_atraso:max']) #dias de atraso minimo y maximo
+
 
